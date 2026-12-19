@@ -2,7 +2,15 @@
 
 All notable product-facing changes are documented here. The project is pre-release; versioning follows the Android version name and code selected for each candidate.
 
-## 0.1.0 — unreleased vertical slice
+## 0.1.1 — closed-testing feedback update
+
+- Clarified the first-mission pickup/exit tutorial and distinguished the civilian from named rescuers.
+- Redesigned introductory puzzles 02–05 to add a bent fire alley, vertical two-push crate lane, alternate side-lane rescue and fire-first relay.
+- Gradually reduce automatic outlines and popups while retaining contextual objectives and optional HINT/SHOW.
+- Updated reference routes and star targets; completed mission IDs, scores, unlocks and rewards remain intact. Unfinished checkpoints from the four changed layouts restart safely rather than replay old coordinates.
+- Corrected the Old Town chapter transition message.
+
+## 0.1.0 — initial closed-testing vertical slice
 
 ### Added
 

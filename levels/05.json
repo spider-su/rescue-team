@@ -1,15 +1,15 @@
 {
   "id": "05",
   "title": "Harbor Crossroads",
-  "hint": "Use the side lane to power the gate, then bring Maya home.",
+  "hint": "Clear the flame first so the engineer can reach the crate. Push twice onto the switch, then rescue.",
   "rows": [
-    "#############",
-    "##XG.C..f..F#",
-    "###.#####.#.#",
-    "#.....s.B..E#",
-    "#.....###...#",
-    "#############"
+    "###########",
+    "#F.f..B.s.#",
+    "#E..#.#####",
+    "#####.#####",
+    "####C.G.X##",
+    "###########"
   ],
-  "three_star_moves": 13,
-  "two_star_moves": 18
+  "three_star_moves": 19,
+  "two_star_moves": 24
 }

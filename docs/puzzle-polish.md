@@ -12,9 +12,9 @@ Version-1 best values remain unchanged. Stars and XP are re-derived from those e
 
 ## Guidance and hints
 
-Uncompleted missions 01–05 proactively show a short, non-blocking hero instruction and outline the current target. The guidance advances through gate/fire/civilian/exit goals, so the next action stays visible without waiting for a player to ask for help. Existing maps and controls teach walking/collection in 01, fire in 02, switching to the engineer in 03, cooperation in 04 and repeated crate pushes in 05.
+Uncompleted missions 01–05 show a short contextual objective. Missions 01–02 also outline the current target; 01–03 show a non-blocking hero instruction when the objective changes. Missions 04–05 leave the move to the player unless they request HINT or SHOW. The 0.1.1 closed-test feedback update retains 01's basic walking/collection, adds a bent fire alley in 02, a vertical two-push crate lane in 03, a genuine side-lane choice in 04 and a fire-before-gate relay in 05.
 
-Every mission offers HINT in the portrait feedback row. First tap gives a strategic nudge; SHOW gives a more specific action/role and outlines the relevant object on the actual grid (including rotated boards). REPEAT reopens that explanation. Outside the first-five teaching sequence, goals track the current puzzle state and the outline appears after SHOW. Hints do not move pieces, charge currency, require ads or reduce rewards. They explain the current objective rather than solving an arbitrary deadlock: a crate pushed into a corner may still require UNDO/RESTART.
+Every mission offers HINT in the portrait feedback row. First tap gives a strategic nudge; SHOW gives a more specific action/role and outlines the relevant object on the actual grid (including rotated boards). REPEAT reopens that explanation. From Mission 03 onward and on completed-mission replays, the outline appears only after SHOW. Goals track the current puzzle state. Hints do not move pieces, charge currency, require ads or reduce rewards. They explain the current objective rather than solving an arbitrary deadlock: a crate pushed into a corner may still require UNDO/RESTART.
 
 ## Resume
 
@@ -36,14 +36,14 @@ Only the engineer operates valves/builds bridges, from orthogonally adjacent til
 
 ## Validation and on-device scenario
 
-CI runs `tests/test_puzzle_polish.gd` alongside seven other headless suites. It verifies all 23 winning paths against actual star targets, legacy score interpretation, goal transitions, optional unlocks, water/bridge restrictions, full undo/restart, journal replay/corruption/write failure, carried civilians and partial walks. Production UI tests cover proactive first-five prompts, HINT→SHOW, progress reset, menu resume, restored undo, all three animated trials and three-star results. Test saves/preferences/checkpoints are isolated.
+CI runs `tests/test_puzzle_polish.gd` alongside seven other headless suites. It verifies all 23 winning paths against actual star targets, legacy score interpretation, goal transitions, optional unlocks, water/bridge restrictions, full undo/restart, journal replay/corruption/write failure, carried civilians and partial walks. Production UI tests cover gradually fading prompts and outlines, HINT→SHOW, progress reset, menu resume, restored undo, all three animated trials and three-star results. Test saves/preferences/checkpoints are isolated.
 
 Desktop graphical launch is currently blocked by the host's NSXPC/LaunchServices failure before engine startup. No new native screenshot or hardware acceptance is claimed; headless UI geometry and input checks remain available.
 
 Pending Android scenario:
 
 1. Record device, OS, exact APK commit and install/update result. Preserve a real version-1 coastal score save if available; confirm IDs, scores and unlocks remain and corrected stars derive without replay.
-2. Start 01 with a fresh test save. Follow short teaching prompts, use HINT then SHOW, and verify an outlined civilian/exit. Repeat in 02–05 for fire, engineer selection and crate/switch objectives. Check small-screen portrait controls and both grid orientations.
+2. Start 01 with a fresh test save. Follow short teaching prompts, use HINT then SHOW, and verify an outlined civilian/exit. Complete the bent fire alley (02), two northward crate pushes (03), both direct and side-lane routes (04), and fire-first relay (05). Confirm automatic outlines disappear in 03, unsolicited popups disappear in 04, and SHOW still reveals the active target. Check small-screen portrait controls and both grid orientations.
 3. Collect a civilian, reveal a hint, background/force-stop and reopen offline. Tap RESUME. Verify exact state/selected role and undo the entire previous tap. Interrupt a longer walk: accepted steps must restore as one undo group. Check restart, switching missions and a completed rescue removing resume.
 4. Complete 05 and enter Floodworks. In 21 drain water with the engineer; try another role first. In 22 try bridge repair before drainage, then drain/build/cross. Undo repair and drainage, resume a repaired crossing after app restart, then solve again.
 5. Complete 23 with all three roles and check the three-star score (59 or fewer), replay/undo and return to trials. Ensure optional trials do not substitute for completing an Old Town badge.

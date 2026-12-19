@@ -1,14 +1,16 @@
 {
   "id": "02",
   "title": "Smoke Alley",
-  "hint": "Only the firefighter can clear the flame blocking the way.",
+  "hint": "Select the firefighter to clear the flame at the corner, then follow the alley to safety.",
   "rows": [
-    "##########",
-    "#F.f.C.X.#",
-    "#.#.######",
-    "#E.......#",
-    "##########"
+    "#########",
+    "#F..#####",
+    "#E#f#####",
+    "###...C.#",
+    "#######.#",
+    "#######X#",
+    "#########"
   ],
-  "three_star_moves": 6,
-  "two_star_moves": 9
+  "three_star_moves": 10,
+  "two_star_moves": 14
 }

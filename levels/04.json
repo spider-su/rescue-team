@@ -1,11 +1,11 @@
 {
   "id": "04",
   "title": "The Locked Corridor",
-  "hint": "Coordinate both rescuers: open the gate, clear fire, extract.",
+  "hint": "Open the gate. Clear the flame for a direct rescue, or use the side lane to approach the civilian.",
   "rows": [
     "###########",
     "#F.f.C.GX##",
-    "#.#.###.###",
+    "#.#...#.###",
     "#E.Bs.....#",
     "###########"
   ],
