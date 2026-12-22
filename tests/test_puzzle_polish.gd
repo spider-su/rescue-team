@@ -27,6 +27,7 @@ func _initialize() -> void:
 			_check(not level.water_drained and not level.bridge_built and level.actions == 0, "Whole trial undo restores flooded topology")
 			level.reset()
 			_check(not level.water_drained, "Trial restart floods route again")
+	_test_early_feedback(catalog)
 	_test_flood_rules(catalog)
 	_test_resume(catalog)
 	progress.best = {"01": 4, "11": 42, "20": 106}
@@ -44,6 +45,43 @@ func _initialize() -> void:
 	_check(not catalog.validate(broken).is_empty(), "Reject inverted authored reward targets")
 	if not failed: print("PASS: 23 reference scores, layered goals, water/bridge cooperation and validated resumable undo journals")
 	quit(1 if failed else 0)
+
+func _test_early_feedback(catalog: RefCounted) -> void:
+	var first = Level.new(catalog.load_level(0))
+	_check(not Guidance.goal(first)["detail"].contains("Maya"), "Tutorial distinguishes the firefighter from the civilian")
+	var alley = Level.new(catalog.load_level(1))
+	_check(alley.plan_route(alley.civilian_pos).is_empty() and Guidance.goal(alley)["key"] == "fire", "Corner alley requires fire clearing before pickup")
+	var gate = Level.new(catalog.load_level(2))
+	var commands: Array = []
+	_check(_tap(gate, ["engineer", 3, 5], commands) and not gate.gate_is_open(), "Mission 03 requires more than one crate push")
+	_check(Guidance.goal(gate)["target"] == Vector2i(3, 4), "Guide advances to the moved crate")
+	_check(_tap(gate, ["engineer", 3, 4], commands) and gate.gate_is_open(), "Second northward push opens gate")
+	_check(gate.undo() and not gate.gate_is_open(), "Undo closes the newly powered gate")
+	var choice = Level.new(catalog.load_level(3))
+	commands = []
+	_check(_tap(choice, ["engineer", 3, 3], commands), "Mission 04 powers gate")
+	_check(_tap(choice, ["engineer", 5, 1], commands) and choice.carrying_role == "engineer" and not choice.fire_cleared, "Side lane is a genuine alternate solution")
+	_check(Guidance.goal(choice)["key"] == "exit", "Do not insist on optional fire after pickup")
+	_check(_tap(choice, ["engineer", 8, 1], commands) and choice.rescued, "Engineer extracts through powered gate without fire clearing")
+	var relay = Level.new(catalog.load_level(4))
+	_check(Guidance.goal(relay)["key"] == "fire", "Mission 05 explains real prerequisite before the gate")
+	relay.select_role("engineer")
+	_check(relay.plan_route(relay.crate_pos).is_empty(), "Engineer cannot bypass the flame to the crate")
+	commands = []
+	_check(_tap(relay, ["firefighter", 3, 1], commands) and Guidance.goal(relay)["key"] == "gate", "Cleared flame advances to engineer objective")
+	_check(_tap(relay, ["engineer", 6, 1], commands) and not relay.gate_is_open(), "05 requires a second push")
+	_check(_tap(relay, ["engineer", 7, 1], commands) and relay.gate_is_open(), "05 powers gate after fire cleared")
+	# Updated geometry invalidates only the unfinished changed map; committed
+	# v1 campaign scores/unlocks and unchanged checkpoints remain independent.
+	var session = Session.new(PATH)
+	var old: Dictionary = catalog.load_level(1)
+	old["rows"] = ["##########", "#F.f.C.X.#", "#.#.######", "#E.......#", "##########"]
+	var old_level = Level.new(old)
+	_check(session.save_session(old_level, [], 0) and session.restore(catalog).is_empty(), "Pre-update checkpoint for changed mission falls back safely")
+	var progress = Progress.new("user://polish_progress_test.json")
+	progress.best = {"01": 4, "02": 6, "03": 8, "04": 9, "05": 13}
+	_check(progress.earned_stars("02") == 3 and progress.earned_stars("03") == 3 and progress.earned_stars("04") == 3 and progress.earned_stars("05") == 3 and progress.unlocked(5, catalog), "Existing completed missions and rewards survive reauthored geometry")
+	session.clear()
 
 func _test_flood_rules(catalog: RefCounted) -> void:
 	var level = Level.new(catalog.load_level(21))

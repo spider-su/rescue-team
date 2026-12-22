@@ -812,7 +812,8 @@ func _refresh() -> void:
 		guidance_key = goal["key"]
 		hint_stage = 0
 	var training := current_index < 5 and not progress.is_complete(level.level_id)
-	board.hint_target = goal["target"] if training or hint_stage >= 2 else Vector2i(-1, -1)
+	var automatic_target := training and current_index < 2
+	board.hint_target = goal["target"] if automatic_target or hint_stage >= 2 else Vector2i(-1, -1)
 	hint_button.text = "HINT" if hint_stage == 0 else ("SHOW" if hint_stage == 1 else "REPEAT")
 	hint_button.disabled = moving or level.rescued
 	if training:
@@ -836,7 +837,7 @@ func _refresh() -> void:
 		if saved and has_next:
 			var next: Dictionary = catalog.load_level(current_index + 1)
 			if catalog.location_for(current_index + 1) != location_index:
-				victory_next.text = "OLD TOWN QUARANTINE\nNew location unlocked • Ranger joins the crew"
+				victory_next.text = "OLD TOWN QUARANTINE\nNew location unlocked • Continue with the full crew"
 			else:
 				victory_next.text = "%s  %s\nNext mission available" % [next["id"], next["title"].to_upper()]
 		elif saved:
@@ -848,7 +849,7 @@ func _refresh() -> void:
 		next_button.text = ("NEXT LOCATION" if catalog.location_for(current_index + 1) != location_index else "NEXT MISSION") if has_next else "ALL MISSIONS"
 		next_button.disabled = not saved
 		victory_undo.disabled = level.history.is_empty()
-	if training and training_prompt_key != goal["key"]:
+	if training and current_index < 3 and training_prompt_key != goal["key"]:
 		training_prompt_key = goal["key"]
 		call_deferred("_show_training_prompt", goal)
 	board.queue_redraw()
